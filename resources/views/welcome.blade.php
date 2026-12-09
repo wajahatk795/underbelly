@@ -495,7 +495,19 @@
             const modalPlayer = document.getElementById('bookVideoModalPlayer');
             const modalTitle = document.getElementById('bookVideoModalTitle');
             const videoModal = new bootstrap.Modal(modalElement);
+
+            function stopModalVideo() {
+                modalPlayer.pause();
+                modalPlayer.removeAttribute('src');
+                modalPlayer.querySelectorAll('source').forEach(function (source) {
+                    source.removeAttribute('src');
+                });
+                modalPlayer.replaceChildren();
+                modalPlayer.load();
+            }
+
             modalElement.querySelector('[data-book-video-close]').addEventListener('click', function () {
+                stopModalVideo();
                 videoModal.hide();
             });
 
@@ -522,11 +534,8 @@
                 modalPlayer.play().catch(function () {});
             });
 
-            modalElement.addEventListener('hidden.bs.modal', function () {
-                modalPlayer.pause();
-                modalPlayer.replaceChildren();
-                modalPlayer.load();
-            });
+            modalElement.addEventListener('hide.bs.modal', stopModalVideo);
+            modalElement.addEventListener('hidden.bs.modal', stopModalVideo);
         });
     </script>
 @endsection

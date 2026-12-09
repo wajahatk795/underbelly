@@ -235,7 +235,7 @@
             align-items: center;
             justify-content: center;
             padding: 0 22px;
-            color: #111;
+            color: #111 !important;
             text-decoration: none;
             text-transform: uppercase;
             transition: background-color 160ms ease, color 160ms ease;

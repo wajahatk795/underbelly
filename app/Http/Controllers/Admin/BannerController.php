@@ -110,8 +110,13 @@ class BannerController extends Controller
     {
         $data = $request->validated();
 
-        foreach (['video', 'video2'] as $videoField) {
+                foreach (['video', 'video2'] as $videoField) {
             $data[$videoField] = $this->uploadFile($request->file($videoField), 'uploads/banner/', 'banner');
+        }
+        foreach (['video_poster', 'video2_poster'] as $posterField) {
+            if ($request->hasFile($posterField)) {
+                $data[$posterField] = $this->uploadFile($request->file($posterField), 'uploads/banner/', 'banner_poster');
+            }
         }
 
         $banner = Banner::create($data);
@@ -144,6 +149,12 @@ class BannerController extends Controller
                     $this->deleteFile($oldVideo);
                 }
                 $data[$videoField] = $this->uploadFile($request->file($videoField), 'uploads/banner/', 'banner');
+            }
+        }
+        foreach (['video_poster', 'video2_poster'] as $posterField) {
+            if ($request->hasFile($posterField)) {
+                $this->deleteFile($banner->{$posterField});
+                $data[$posterField] = $this->uploadFile($request->file($posterField), 'uploads/banner/', 'banner_poster');
             }
         }
 
@@ -224,7 +235,7 @@ class BannerController extends Controller
     {
         $banner = Banner::withTrashed()->findOrFail($id);
 
-        foreach (array_unique([$banner->image, $banner->video, $banner->video2]) as $filePath) {
+        foreach (array_unique([$banner->image, $banner->video, $banner->video2, $banner->video_poster, $banner->video2_poster]) as $filePath) {
             if ($filePath && File::exists(public_path($filePath))) {
                 File::delete(public_path($filePath));
             }

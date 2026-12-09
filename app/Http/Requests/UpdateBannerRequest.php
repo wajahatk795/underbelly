@@ -25,6 +25,8 @@ class UpdateBannerRequest extends FormRequest
             'title' => 'required|string|max:255',
             'video' => 'nullable|file|mimes:mp4,webm,ogg,ogv,avi,mov,mkv,m4v',
             'video2' => 'nullable|file|mimes:mp4,webm,ogg,ogv,avi,mov,mkv,m4v',
+            'video_poster' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10000',
+            'video2_poster' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10000',
             'description' => 'nullable|string',
         ];
     }

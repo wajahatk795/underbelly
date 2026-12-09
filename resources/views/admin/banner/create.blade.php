@@ -72,6 +72,24 @@
                                                 <small class="text-muted">Supported formats: MP4, WebM, OGG, AVI, MOV, MKV, M4V</small>
                                             </div>
                                         </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label for="video-poster-input">Video 1 Poster Image</label>
+                                                <div class="upload-photo">
+                                                    <input type="file" name="video_poster" id="video-poster-input" class="dropify" accept="image/jpeg,image/png,image/webp" />
+                                                </div>
+                                                <small class="text-muted">Optional. Upload the first video's thumbnail image.</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label for="video2-poster-input">Video 2 Poster Image</label>
+                                                <div class="upload-photo">
+                                                    <input type="file" name="video2_poster" id="video2-poster-input" class="dropify" accept="image/jpeg,image/png,image/webp" />
+                                                </div>
+                                                <small class="text-muted">Optional. Upload the second video's thumbnail image.</small>
+                                            </div>
+                                        </div>
                                   </div>
                               </div>
                               <div class="form-actions text-right pb-0">

@@ -25,6 +25,8 @@ class StoreBannerRequest extends FormRequest
             'title' => 'required|string|max:255',
             'video' => 'required|file|mimes:mp4,webm,ogg,ogv,avi,mov,mkv,m4v',
             'video2' => 'required|file|mimes:mp4,webm,ogg,ogv,avi,mov,mkv,m4v',
+            'video_poster' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10000',
+            'video2_poster' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10000',
             'description' => 'nullable|string',
         ];
     }

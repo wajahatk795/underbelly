@@ -91,6 +91,30 @@
                                                 <small class="text-muted">Leave empty to keep existing video. Supported formats: MP4, WebM, OGG, AVI, MOV, MKV, M4V</small>
                                             </div>
                                         </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label for="video-poster-input">Video 1 Poster Image</label>
+                                                @if($banner->video_poster)
+                                                    <img src="{{ asset($banner->video_poster) }}" class="d-block mb-2" alt="Video 1 poster" width="100%">
+                                                @endif
+                                                <div class="upload-photo">
+                                                    <input type="file" name="video_poster" id="video-poster-input" class="dropify" accept="image/jpeg,image/png,image/webp" />
+                                                </div>
+                                                <small class="text-muted">Leave empty to keep the current poster.</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label for="video2-poster-input">Video 2 Poster Image</label>
+                                                @if($banner->video2_poster)
+                                                    <img src="{{ asset($banner->video2_poster) }}" class="d-block mb-2" alt="Video 2 poster" width="100%">
+                                                @endif
+                                                <div class="upload-photo">
+                                                    <input type="file" name="video2_poster" id="video2-poster-input" class="dropify" accept="image/jpeg,image/png,image/webp" />
+                                                </div>
+                                                <small class="text-muted">Leave empty to keep the current poster.</small>
+                                            </div>
+                                        </div>
                                     </div>
                               </div>
                               <div class="form-actions text-right pb-0">

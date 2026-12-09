@@ -33,8 +33,8 @@
             <div class="row">
                 @php
                     $bookVideos = [
-                        ['path' => $banner->video, 'title' => 'The Underbelly: A Proletariat Novel'],
-                        ['path' => $banner->video2, 'title' => 'The Blonde with Half a Face'],
+                        ['path' => $banner->video, 'poster' => data_get($banner, 'video_poster') ?: 'asset/images/poster1.png', 'title' => 'The Underbelly: A Proletariat Novel'],
+                        ['path' => $banner->video2, 'poster' => data_get($banner, 'video2_poster') ?: 'asset/images/poster2.png', 'title' => 'The Blonde with Half a Face'],
                     ];
                     $videoMimeTypes = [
                         'mp4' => 'video/mp4',
@@ -54,7 +54,7 @@
                         @endphp
                     <div class="col-md-6 mb-4">
                         <article class="banner-video-card">
-                            <video class="banner-video-card__video" playsinline preload="metadata" controls>
+                            <video class="banner-video-card__video" playsinline preload="metadata" controls poster="{{ asset($bookVideo['poster']) }}">
                                 <source src="{{ asset($bookVideo['path']) }}" type="{{ $videoMimeTypes[$videoExtension] ?? 'video/mp4' }}">
                                 Your browser does not support the video tag.
                             </video>

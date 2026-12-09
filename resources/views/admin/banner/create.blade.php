@@ -56,11 +56,20 @@
                                         </div>
                                         <div class="col-md-12">
                                             <div class="form-group">
-                                                <label for="video">Banner Video</label>
+                                                <label for="video-input">Video 1</label>
                                                 <div class="upload-photo">
-                                                    <input type="file" name="video" id="input-file-now" class="dropify" accept="video/*" required />
+                                                    <input type="file" name="video" id="video-input" class="dropify" accept="video/*" required />
                                                 </div>
-                                                <small class="text-muted">Allowed: mp4, webm, ogg, avi, mov (Max: 20MB)</small>
+                                                <small class="text-muted">Supported formats: MP4, WebM, OGG, AVI, MOV, MKV, M4V</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label for="video2-input">Video 2</label>
+                                                <div class="upload-photo">
+                                                    <input type="file" name="video2" id="video2-input" class="dropify" accept="video/*" required />
+                                                </div>
+                                                <small class="text-muted">Supported formats: MP4, WebM, OGG, AVI, MOV, MKV, M4V</small>
                                             </div>
                                         </div>
                                   </div>

@@ -27,7 +27,7 @@ class Banner extends Model
      *
      * @var array
      */
-    protected $fillable = ['title' ,'video', 'description', 'image', 'status', 'sort_order'];
+    protected $fillable = ['title', 'video', 'video2', 'description', 'image', 'status', 'sort_order'];
 
     protected $dates = ['deleted_at'];
 }

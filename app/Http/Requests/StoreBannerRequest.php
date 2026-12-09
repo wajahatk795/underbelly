@@ -23,7 +23,8 @@ class StoreBannerRequest extends FormRequest
     {
         return [
             'title' => 'required|string|max:255',
-            'image' => 'required|mimes:jpeg,jpg,png,gif,webp|max:10000',
+            'video' => 'required|file|mimes:mp4,webm,ogg,ogv,avi,mov,mkv,m4v',
+            'video2' => 'required|file|mimes:mp4,webm,ogg,ogv,avi,mov,mkv,m4v',
             'description' => 'nullable|string',
         ];
     }

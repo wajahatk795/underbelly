@@ -24,12 +24,139 @@
         </div>
     </section>
 
-    <div class="home-banner-video">
-        <video playsinline="playsinline" muted="muted" preload="yes" autoplay="autoplay" loop="loop"
-            id="vjs_video_739_html5_api" class="video-js" data-setup='{"autoplay":"any"}'>
-            <source src="{{ $banner->video }}" type="video/mp4">
-        </video>
-    </div>
+    <section class="banner-video-section">
+        <div class="container">
+            <header class="banner-video-heading">
+                <p>THE WJREEVESAUTHOR BOOKS</p>
+                <h2>Book Trailers</h2>
+            </header>
+            <div class="row">
+                @php
+                    $bookVideos = [
+                        ['path' => $banner->video, 'title' => 'The Underbelly: A Proletariat Novel'],
+                        ['path' => $banner->video2, 'title' => 'The Blonde with Half a Face'],
+                    ];
+                    $videoMimeTypes = [
+                        'mp4' => 'video/mp4',
+                        'webm' => 'video/webm',
+                        'ogg' => 'video/ogg',
+                        'ogv' => 'video/ogg',
+                        'avi' => 'video/x-msvideo',
+                        'mov' => 'video/quicktime',
+                        'mkv' => 'video/x-matroska',
+                        'm4v' => 'video/mp4',
+                    ];
+                @endphp
+                @foreach ($bookVideos as $bookVideo)
+                    @if ($bookVideo['path'])
+                        @php
+                            $videoExtension = strtolower(pathinfo($bookVideo['path'], PATHINFO_EXTENSION));
+                        @endphp
+                    <div class="col-md-6 mb-4">
+                        <article class="banner-video-card">
+                            <video class="banner-video-card__video" playsinline preload="metadata" controls>
+                                <source src="{{ asset($bookVideo['path']) }}" type="{{ $videoMimeTypes[$videoExtension] ?? 'video/mp4' }}">
+                                Your browser does not support the video tag.
+                            </video>
+                            <h2 class="banner-video-card__title">{{ $bookVideo['title'] }}</h2>
+                            <a class="banner-video-card__button explore-button" href="{{ route('about') }}">
+                                Explore the Book
+                            </a>
+                        </article>
+                    </div>
+                    @endif
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .banner-video-section {
+            padding: 48px 0 34px;
+            background: #000;
+        }
+
+        .banner-video-heading {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .banner-video-heading p {
+            margin: 0 0 6px;
+            color: #dd1017;
+            font-family: "Manrope", sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .banner-video-heading h2 {
+            margin: 0;
+            color: #fff;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 42px;
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .banner-video-card {
+            height: 100%;
+            padding: 0 0 12px;
+            color: #fff;
+        }
+
+        .banner-video-card__video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .banner-video-card__title {
+            min-height: 56px;
+            margin: 18px 0 14px;
+            color: #fff;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 25px;
+            font-weight: 400;
+            line-height: 1.15;
+        }
+
+        .banner-video-card__button {
+            display: inline-flex;
+            width: auto;
+            min-width: 190px;
+            height: 46px;
+            align-items: center;
+            justify-content: center;
+            padding: 0 22px;
+            color: #111;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: background-color 160ms ease, color 160ms ease;
+        }
+
+        .banner-video-card__button:hover {
+            background: #dd1017;
+            color: #fff;
+        }
+
+        @media (max-width: 767.98px) {
+            .banner-video-section {
+                padding: 38px 0 24px;
+            }
+
+            .banner-video-heading h2 {
+                font-size: 34px;
+            }
+
+            .banner-video-card__title {
+                min-height: 0;
+                font-size: 23px;
+            }
+        }
+    </style>
 
     <section class="about">
         <div class="container">

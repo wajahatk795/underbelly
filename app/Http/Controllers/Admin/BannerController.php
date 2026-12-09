@@ -38,16 +38,13 @@ class BannerController extends Controller
 
         return DataTables::of($query)
             ->addColumn('video', function ($row) {
-                $videoPath = $row->video ?? $row->image; // backward compatibility
+                $videoPaths = [$row->video ?? $row->image, $row->video2];
+                $videoPaths = array_filter($videoPaths);
 
-                if (!$videoPath) {
+                if (!$videoPaths) {
                     return '<span class="text-muted">No video</span>';
                 }
 
-                // extension detect karo (mp4, webm, ogg, etc.)
-                $extension = strtolower(pathinfo($videoPath, PATHINFO_EXTENSION));
-
-                // mime type map
                 $mimeTypes = [
                     'mp4'  => 'video/mp4',
                     'webm' => 'video/webm',
@@ -59,12 +56,18 @@ class BannerController extends Controller
                     'm4v'  => 'video/mp4',
                 ];
 
-                $mime = $mimeTypes[$extension] ?? 'video/mp4';
-
-                return '<video width="120" controls preload="metadata" style="border-radius:6px;">
+                $previews = '';
+                foreach ($videoPaths as $index => $videoPath) {
+                    $extension = strtolower(pathinfo($videoPath, PATHINFO_EXTENSION));
+                    $mime = $mimeTypes[$extension] ?? 'video/mp4';
+                    $label = 'Video ' . ($index + 1);
+                    $previews .= '<div class="mb-1"><small>' . $label . '</small><br><video width="120" controls preload="metadata" style="border-radius:6px;">
                         <source src="' . asset($videoPath) . '" type="' . $mime . '">
                         Your browser does not support the video tag.
-                    </video>';
+                    </video></div>';
+                }
+
+                return $previews;
             })
             ->addColumn('status', function ($row) {
                 $checked = $row->status ? 'checked' : '';
@@ -107,8 +110,8 @@ class BannerController extends Controller
     {
         $data = $request->validated();
 
-        if ($request->hasFile('video')) {
-            $data['video'] = $this->uploadFile($request->file('video'), 'uploads/banner/', 'banner');
+        foreach (['video', 'video2'] as $videoField) {
+            $data[$videoField] = $this->uploadFile($request->file($videoField), 'uploads/banner/', 'banner');
         }
 
         $banner = Banner::create($data);
@@ -134,13 +137,14 @@ class BannerController extends Controller
 
         $oldData = $banner->toArray();
 
-        if ($request->hasFile('video')) {
-            // purani video delete karo
-            $oldVideo = $banner->video ?? $banner->image;
-            if ($oldVideo) {
-                $this->deleteFile($oldVideo);
+        foreach (['video', 'video2'] as $videoField) {
+            if ($request->hasFile($videoField)) {
+                $oldVideo = $banner->{$videoField} ?? ($videoField === 'video' ? $banner->image : null);
+                if ($oldVideo) {
+                    $this->deleteFile($oldVideo);
+                }
+                $data[$videoField] = $this->uploadFile($request->file($videoField), 'uploads/banner/', 'banner');
             }
-            $data['video'] = $this->uploadFile($request->file('video'), 'uploads/banner/', 'banner');
         }
 
         $banner->update($data);
@@ -220,8 +224,10 @@ class BannerController extends Controller
     {
         $banner = Banner::withTrashed()->findOrFail($id);
 
-        if ($banner->image && File::exists(public_path($banner->image))) {
-            File::delete(public_path($banner->image));
+        foreach (array_unique([$banner->image, $banner->video, $banner->video2]) as $filePath) {
+            if ($filePath && File::exists(public_path($filePath))) {
+                File::delete(public_path($filePath));
+            }
         }
 
         $banner->forceDelete();

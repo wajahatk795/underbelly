@@ -57,7 +57,7 @@
                                         </div>
                                         <div class="col-md-12">
                                             <div class="form-group">
-                                                <label for="video">Banner Video</label>
+                                                <label for="video-input">Video 1</label>
 
                                                 @if($banner->video)
                                                     <video width="100%" controls class="d-block mb-2">
@@ -71,9 +71,24 @@
 
                                                 <br>
                                                 <div class="upload-photo">
-                                                    <input type="file" name="video" id="input-file-now" class="dropify" accept="video/*"/>
+                                                    <input type="file" name="video" id="video-input" class="dropify" accept="video/*"/>
                                                 </div>
-                                                <small class="text-muted">Leave empty to keep existing video. Allowed: mp4, webm, ogg, avi, mov (Max: 20MB)</small>
+                                                <small class="text-muted">Leave empty to keep existing video. Supported formats: MP4, WebM, OGG, AVI, MOV, MKV, M4V</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label for="video2-input">Video 2</label>
+                                                @if($banner->video2)
+                                                    <video width="100%" controls class="d-block mb-2">
+                                                        <source src="{{ asset($banner->video2) }}" type="video/mp4">
+                                                        Your browser does not support the video tag.
+                                                    </video>
+                                                @endif
+                                                <div class="upload-photo">
+                                                    <input type="file" name="video2" id="video2-input" class="dropify" accept="video/*"/>
+                                                </div>
+                                                <small class="text-muted">Leave empty to keep existing video. Supported formats: MP4, WebM, OGG, AVI, MOV, MKV, M4V</small>
                                             </div>
                                         </div>
                                     </div>

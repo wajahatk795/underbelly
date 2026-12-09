@@ -54,10 +54,20 @@
                         @endphp
                     <div class="col-md-6 mb-4">
                         <article class="banner-video-card">
-                            <video class="banner-video-card__video" playsinline preload="metadata" controls @if ($bookVideo['poster']) poster="{{ asset($bookVideo['poster']) }}" @endif>
-                                <source src="{{ asset($bookVideo['path']) }}" type="{{ $videoMimeTypes[$videoExtension] ?? 'video/mp4' }}">
-                                Your browser does not support the video tag.
-                            </video>
+                            <button
+                                class="banner-video-card__open"
+                                type="button"
+                                data-book-video-open
+                                data-video-src="{{ asset($bookVideo['path']) }}"
+                                data-video-type="{{ $videoMimeTypes[$videoExtension] ?? 'video/mp4' }}"
+                                data-video-title="{{ $bookVideo['title'] }}"
+                                @if ($bookVideo['poster']) data-video-poster="{{ asset($bookVideo['poster']) }}" @endif
+                                aria-label="Play {{ $bookVideo['title'] }} trailer">
+                                @if ($bookVideo['poster'])
+                                    <img src="{{ asset($bookVideo['poster']) }}" alt="">
+                                @endif
+                                <span class="banner-video-card__play" aria-hidden="true"><span></span></span>
+                            </button>
                             <h2 class="banner-video-card__title">{{ $bookVideo['title'] }}</h2>
                             <a class="banner-video-card__button explore-button" href="{{ route('book.shop') }}">
                                 Explore the Book
@@ -69,6 +79,20 @@
             </div>
         </div>
     </section>
+
+    <div class="modal fade book-video-modal" id="bookVideoModal" tabindex="-1" aria-labelledby="bookVideoModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="bookVideoModalTitle"></h2>
+                    <button type="button" class="btn-close btn-close-white" data-book-video-close aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <video id="bookVideoModalPlayer" controls playsinline></video>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <style>
         .banner-video-section {
@@ -106,12 +130,91 @@
             text-align: center;
         }
 
-        .banner-video-card__video {
+        .banner-video-card__open {
+            position: relative;
             display: block;
             width: 100%;
             aspect-ratio: 16 / 9;
-            object-fit: cover;
+            overflow: hidden;
+            padding: 0;
+            border: 0;
             border-radius: 6px;
+            background: #000;
+            cursor: pointer;
+        }
+
+        .banner-video-card__open img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .banner-video-card__play {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+        }
+
+        .banner-video-card__play::before {
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            border: 1px solid #fff;
+            border-radius: 50%;
+            background: rgb(0 0 0 / 45%);
+            content: "";
+        }
+
+        .banner-video-card__play span {
+            z-index: 1;
+            width: 0;
+            height: 0;
+            margin-left: 5px;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 15px solid #fff;
+        }
+
+        .banner-video-card__open:hover .banner-video-card__play::before {
+            background: rgb(0 0 0 / 70%);
+        }
+
+        .book-video-modal .modal-dialog {
+            max-width: min(1120px, 94vw);
+        }
+
+        .book-video-modal .modal-content {
+            overflow: hidden;
+            border: 1px solid rgb(255 255 255 / 15%);
+            border-radius: 6px;
+            background: #050505;
+            color: #fff;
+        }
+
+        .book-video-modal .modal-header {
+            padding: 14px 20px;
+            border-bottom-color: rgb(255 255 255 / 15%);
+        }
+
+        .book-video-modal .modal-title {
+            margin: 0;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 26px;
+            font-weight: 400;
+        }
+
+        .book-video-modal .modal-body {
+            padding: 0;
+            background: #000;
+        }
+
+        .book-video-modal video {
+            display: block;
+            width: 100%;
+            max-height: 78vh;
+            background: #000;
         }
 
         .banner-video-card__title {
@@ -386,5 +489,44 @@
 @endsection
 
 @section('js')
-    <script type="text/javascript"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const modalElement = document.getElementById('bookVideoModal');
+            const modalPlayer = document.getElementById('bookVideoModalPlayer');
+            const modalTitle = document.getElementById('bookVideoModalTitle');
+            const videoModal = new bootstrap.Modal(modalElement);
+            modalElement.querySelector('[data-book-video-close]').addEventListener('click', function () {
+                videoModal.hide();
+            });
+
+            document.querySelectorAll('[data-book-video-open]').forEach(function (trigger) {
+                trigger.addEventListener('click', function () {
+                    modalTitle.textContent = trigger.dataset.videoTitle;
+                    const videoSource = document.createElement('source');
+                    videoSource.src = trigger.dataset.videoSrc;
+                    videoSource.type = trigger.dataset.videoType;
+                    modalPlayer.replaceChildren(videoSource);
+
+                    if (trigger.dataset.videoPoster) {
+                        modalPlayer.poster = trigger.dataset.videoPoster;
+                    } else {
+                        modalPlayer.removeAttribute('poster');
+                    }
+
+                    modalPlayer.load();
+                    videoModal.show();
+                });
+            });
+
+            modalElement.addEventListener('shown.bs.modal', function () {
+                modalPlayer.play().catch(function () {});
+            });
+
+            modalElement.addEventListener('hidden.bs.modal', function () {
+                modalPlayer.pause();
+                modalPlayer.replaceChildren();
+                modalPlayer.load();
+            });
+        });
+    </script>
 @endsection

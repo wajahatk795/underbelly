@@ -27,14 +27,14 @@
     <section class="banner-video-section">
         <div class="container">
             <header class="banner-video-heading">
-                <p>THE WJREEVESAUTHOR BOOKS</p>
+                {{-- <p>THE WJREEVESAUTHOR BOOKS</p> --}}
                 <h2>Book Trailers</h2>
             </header>
             <div class="row">
                 @php
                     $bookVideos = [
-                        ['path' => $banner->video, 'poster' => data_get($banner, 'video_poster') ?: 'asset/images/poster1.png', 'title' => 'The Underbelly: A Proletariat Novel'],
-                        ['path' => $banner->video2, 'poster' => data_get($banner, 'video2_poster') ?: 'asset/images/poster2.png', 'title' => 'The Blonde with Half a Face'],
+                        ['path' => $banner->video, 'poster' => data_get($banner, 'video_poster'), 'title' => 'The Underbelly: A Proletariat Novel'],
+                        ['path' => $banner->video2, 'poster' => data_get($banner, 'video2_poster'), 'title' => 'The Blonde with Half a Face'],
                     ];
                     $videoMimeTypes = [
                         'mp4' => 'video/mp4',
@@ -54,12 +54,12 @@
                         @endphp
                     <div class="col-md-6 mb-4">
                         <article class="banner-video-card">
-                            <video class="banner-video-card__video" playsinline preload="metadata" controls poster="{{ asset($bookVideo['poster']) }}">
+                            <video class="banner-video-card__video" playsinline preload="metadata" controls @if ($bookVideo['poster']) poster="{{ asset($bookVideo['poster']) }}" @endif>
                                 <source src="{{ asset($bookVideo['path']) }}" type="{{ $videoMimeTypes[$videoExtension] ?? 'video/mp4' }}">
                                 Your browser does not support the video tag.
                             </video>
                             <h2 class="banner-video-card__title">{{ $bookVideo['title'] }}</h2>
-                            <a class="banner-video-card__button explore-button" href="{{ route('about') }}">
+                            <a class="banner-video-card__button explore-button" href="{{ route('book.shop') }}">
                                 Explore the Book
                             </a>
                         </article>
@@ -94,7 +94,7 @@
             margin: 0;
             color: #fff;
             font-family: "Bebas Neue", sans-serif;
-            font-size: 42px;
+            font-size: 58px;
             font-weight: 400;
             line-height: 1.1;
         }
@@ -103,6 +103,7 @@
             height: 100%;
             padding: 0 0 12px;
             color: #fff;
+            text-align: center;
         }
 
         .banner-video-card__video {
@@ -137,18 +138,13 @@
             transition: background-color 160ms ease, color 160ms ease;
         }
 
-        .banner-video-card__button:hover {
-            background: #dd1017;
-            color: #fff;
-        }
-
         @media (max-width: 767.98px) {
             .banner-video-section {
                 padding: 38px 0 24px;
             }
 
             .banner-video-heading h2 {
-                font-size: 34px;
+                font-size: 42px;
             }
 
             .banner-video-card__title {

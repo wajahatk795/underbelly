@@ -506,6 +506,16 @@
                 modalPlayer.load();
             }
 
+            const modalVisibilityObserver = new MutationObserver(function () {
+                if (!modalElement.classList.contains('show')) {
+                    stopModalVideo();
+                }
+            });
+            modalVisibilityObserver.observe(modalElement, {
+                attributes: true,
+                attributeFilter: ['class'],
+            });
+
             modalElement.querySelector('[data-book-video-close]').addEventListener('click', function () {
                 stopModalVideo();
                 videoModal.hide();

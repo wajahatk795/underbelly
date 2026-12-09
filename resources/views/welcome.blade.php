@@ -116,7 +116,7 @@
 
         .banner-video-card__title {
             min-height: 56px;
-            margin: 18px 0 14px;
+            margin: 18px 0 -5px;
             color: #fff;
             font-family: "Bebas Neue", sans-serif;
             font-size: 25px;
